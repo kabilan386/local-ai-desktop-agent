@@ -1,0 +1,10 @@
+ollama
+dbus-next
+faster-whisper
+sounddevice
+soundfile
+numpy
+scipy
+openwakeword
+piper-tts
+av==19.1.0

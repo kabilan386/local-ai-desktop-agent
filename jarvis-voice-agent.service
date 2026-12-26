@@ -1,0 +1,20 @@
+# NOTE: paths below are absolute — edit WorkingDirectory/ExecStart to match
+# wherever you clone this repo before installing.
+[Unit]
+Description=Jarvis Voice Agent (local AI desktop assistant)
+After=graphical-session.target ollama.service
+Wants=ollama.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/kabi-dev/Documents/AI/agent
+ExecStart=/home/kabi-dev/Documents/AI/agent/venv/bin/python3 /home/kabi-dev/Documents/AI/agent/voice_agent.py
+Restart=on-failure
+RestartSec=5
+Environment=DISPLAY=:0
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=XDG_RUNTIME_DIR=%t
+Environment=XDG_SESSION_TYPE=wayland
+
+[Install]
+WantedBy=default.target
